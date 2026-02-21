@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Streaming Control Panel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        font-family: 'Orbitron', sans-serif;
+        color: white;
+        overflow-x: hidden;
+    }
+
+    header {
+        text-align: center;
+        padding: 30px;
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: 3px;
+        background: rgba(0,0,0,0.6);
+        backdrop-filter: blur(10px);
+        border-bottom: 2px solid cyan;
+        box-shadow: 0 0 25px cyan;
+    }
+
+    .container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+        gap: 30px;
+        padding: 40px;
+    }
+
+    .card {
+        background: rgba(0,0,0,0.6);
+        border-radius: 20px;
+        padding: 20px;
+        backdrop-filter: blur(15px);
+        border: 2px solid rgba(0,255,255,0.5);
+        box-shadow: 0 0 30px rgba(0,255,255,0.6);
+        transition: 0.3s ease;
+    }
+
+    .card:hover {
+        transform: scale(1.03);
+        box-shadow: 0 0 50px cyan;
+    }
+
+    .stream-title {
+        font-size: 20px;
+        margin-bottom: 15px;
+        text-align: center;
+        color: cyan;
+        text-shadow: 0 0 10px cyan;
+    }
+
+    iframe {
+        width: 100%;
+        height: 300px;
+        border-radius: 15px;
+        border: none;
+        box-shadow: 0 0 20px black;
+    }
+
+    footer {
+        text-align: center;
+        padding: 20px;
+        background: rgba(0,0,0,0.6);
+        border-top: 1px solid cyan;
+        font-size: 14px;
+        letter-spacing: 2px;
+    }
+
+    .live-indicator {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        background: red;
+        border-radius: 50%;
+        margin-right: 8px;
+        animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+        0% { opacity: 1; }
+        50% { opacity: 0.2; }
+        100% { opacity: 1; }
+    }
+
+</style>
+</head>
+
+<body>
+
+<header>
+    🚀 MULTI STREAM MONITORING DASHBOARD
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <div class="stream-title">
+            <span class="live-indicator"></span> STREAM 1
+        </div>
+        <iframe src="https://userId-2236-a237fbac9d.cloud.red5.net/red5/r5-player.html?host=userId-2236-a237fbac9d.cloud.red5.net&node_group=Baselin-580A&app=live&stream_name=stream1&api_version=v1&mode=sub"></iframe>
+    </div>
+
+    <div class="card">
+        <div class="stream-title">
+            <span class="live-indicator"></span> STREAM 2
+        </div>
+        <iframe src="https://userId-2236-a237fbac9d.cloud.red5.net/red5/r5-player.html?host=userId-2236-a237fbac9d.cloud.red5.net&node_group=Baselin-580A&app=live&stream_name=stream2&api_version=v1&mode=sub"></iframe>
+    </div>
+
+    <div class="card">
+        <div class="stream-title">
+            <span class="live-indicator"></span> STREAM 3
+        </div>
+        <iframe src="https://userId-2236-a237fbac9d.cloud.red5.net/red5/r5-player.html?host=userId-2236-a237fbac9d.cloud.red5.net&node_group=Baselin-580A&app=live&stream_name=stream3&api_version=v1&mode=sub"></iframe>
+    </div>
+
+</div>
+
+<footer>
+    Powered by Red5 Cloud | Multi Camera Monitoring System
+</footer>
+
+</body>
+</html>
